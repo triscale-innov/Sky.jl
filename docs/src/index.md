@@ -1,5 +1,7 @@
 # Getting started
 
+[**Open the interactive demo**](https://triscale-innov.github.io/Sky.jl/) · [GitHub repository](https://github.com/triscale-innov/Sky.jl)
+
 Sky.jl simulates frictionless impacts between disks and convex polygons.
 A glancing collision can make a block spin. You can measure that transfer of
 energy in a few lines of Julia and [read the solver](code/src/simulation.jl.md)

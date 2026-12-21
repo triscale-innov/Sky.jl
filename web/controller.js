@@ -223,6 +223,9 @@ function fail(error) {
   document.querySelectorAll('button, input, select').forEach(el => el.disabled = true)
 }
 
+// Only the hosted page has a stable download URL.
+$('download').hidden = !['http:', 'https:'].includes(location.protocol)
+
 try {
   await Promise.all(['32','64'].map(async bits => engines.set(bits,await loadEngine(bits))))
   scene()

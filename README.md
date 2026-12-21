@@ -1,5 +1,7 @@
 # Sky.jl
 
+[**Run Sky in your browser**](https://triscale-innov.github.io/Sky.jl/) · [Manual](https://triscale-innov.github.io/Sky.jl/docs/) · [Source browser](https://triscale-innov.github.io/Sky.jl/docs/sources.html)
+
 A two-dimensional playground for elastic collisions, written in Julia. Watch
 a glancing impact turn translation into spin, then check where the energy went.
 
@@ -11,9 +13,10 @@ renderers, benchmarks and native application live in this repository.
 
 ## Try it in a browser
 
-The [WebAssembly demo](web/README.md) runs the Julia physics engine locally.
+The [WebAssembly demo](https://triscale-innov.github.io/Sky.jl/) runs the Julia physics engine locally.
+Open it in a modern browser with WasmGC support. No Julia installation is needed.
 Choose 1 to 2000 bodies, change precision, pause on a collision, inspect contact normals and follow
-energy drift. Open the generated `build/web/index.html` offline or build it
+energy drift. Use **Download HTML** to keep an [offline copy](web/README.md) or build it
 from the repository root with Julia 1.13.2.
 
 ```sh

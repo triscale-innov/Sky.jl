@@ -82,3 +82,42 @@ jobs:
         with:
           name: sky-manual
           path: docs/build
+
+  site:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'triscale-innov/Sky.jl'
+    needs: [web, docs, test, rendering, native]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: sky-offline
+          path: site
+      - uses: actions/download-artifact@v8
+        with:
+          name: sky-manual
+          path: site/docs
+      - name: Check public entry points
+        run: |
+          test -s site/index.html
+          test -s site/docs/index.html
+          test -s site/docs/sources.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: site
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - name: Publish the demo and the manual
+        id: deployment
+        uses: actions/deploy-pages@v4
