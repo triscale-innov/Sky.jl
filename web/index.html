@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky.jl · Elastic collisions</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40">
+      <g stroke="#192e3d" stroke-width="2.1" stroke-linejoin="round">
+        <path d="M3 19 9 3 25 9 19 25Z" fill="#ff8268"/>
+        <circle cx="28" cy="27" r="9" fill="#82d8d1"/>
+        <path d="m27 11 5-6m0 11 5-2" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <h1>Sky.jl</h1><span>Elastic collisions</span>
+  </div>
+  <span id="status" role="status">Loading WebAssembly</span>
+</header>
+<main>
+  <section class="stage" aria-label="Simulation">
+    <div class="arena">
+      <canvas id="sky" aria-label="Disks and convex polygons bouncing in a square. Darker bodies have more kinetic energy per unit mass."></canvas>
+      <p id="error" hidden></p>
+    </div>
+    <div class="transport">
+      <button id="play" class="primary" title="Play or pause (space)" disabled>
+        <svg viewBox="0 0 20 20"><path id="playIcon" fill="currentColor" stroke="none" d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg>
+        <span>Pause</span>
+      </button>
+      <button id="step" title="Advance one step (right arrow)" aria-label="Advance one step">
+        <svg viewBox="0 0 20 20"><path d="M4 4v12l9-6zM16 4v12"/></svg>
+      </button>
+      <button id="reset" title="Restart this scene (R)" aria-label="Restart this scene">
+        <svg viewBox="0 0 20 20"><path d="M3 8a7 7 0 1 1 1 6M3 3v5h5"/></svg>
+      </button>
+      <div class="speed" role="group" aria-label="Playback speed">
+        <button data-speed="0.25">¼×</button><button data-speed="0.5">½×</button>
+        <button data-speed="1" aria-pressed="true">1×</button><button data-speed="2">2×</button>
+      </div>
+    </div>
+  </section>
+  <aside>
+    <section class="card controls">
+      <div class="row heading">
+        <h2>Scene</h2>
+        <button id="shuffle" title="Generate a new arrangement">
+          <svg viewBox="0 0 20 20"><path d="M2 5h2c5 0 6 10 11 10h3m-3-3 3 3-3 3M2 15h2q2 0 4-3m4-4q2-3 4-3h2m-3-3 3 3-3 3"/></svg>
+          Shuffle
+        </button>
+      </div>
+      <div class="row"><label for="count">Bodies</label><output id="countLabel" for="count">100</output></div>
+      <input id="count" type="range" min="1" max="2000" value="100">
+      <div class="presets" role="group" aria-label="Body count presets">
+        <button data-count="100">100</button>
+        <button data-count="500">500</button>
+        <button data-count="1000">1000</button>
+        <button data-count="2000">2000</button>
+      </div>
+      <div class="row">
+        <label for="precision">Precision</label>
+        <select id="precision"><option value="64">Float64</option><option value="32">Float32</option></select>
+      </div>
+      <hr>
+      <label class="row">Bounding boxes<input type="checkbox" id="bounds" role="switch"></label>
+      <label class="row">Contact normals<input type="checkbox" id="normals" role="switch"></label>
+    </section>
+    <section class="card readouts">
+      <div class="row heading">
+        <h2>Kinetic energy</h2><output id="energy">—</output>
+      </div>
+      <div class="row caption"><span>Relative drift</span><output id="drift">—</output></div>
+      <canvas id="plot" aria-label="Relative change in total kinetic energy over the last 10 simulated seconds, centered on zero"></canvas>
+      <div class="row caption"><span id="start">0 s</span><span id="time">0.00 s</span></div>
+      <hr>
+      <div class="meters">
+        <div>Impacts<output id="impacts">0</output></div>
+        <div>ms / step<output id="cost">—</output></div>
+        <div>FPS<output id="fps">—</output></div>
+      </div>
+    </section>
+  </aside>
+</main>
+<footer>
+  <span class="legend"><i></i> Higher energy per unit mass</span>
+  <span>Julia · WasmCodegen.jl · Canvas 2D</span>
+</footer>
+<script type="module">
+/* HOST */
+const binaries = {32: "BINARY32", 64: "BINARY64"}
+/* CONTROLLER */
+</script>
+</body>
+</html>

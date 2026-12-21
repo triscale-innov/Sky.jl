@@ -1,0 +1,84 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        julia: ['1.10', '1']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: ${{ matrix.julia }}
+      - uses: julia-actions/cache@v2
+      - uses: julia-actions/julia-runtest@v1
+
+  rendering:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1'
+      - uses: julia-actions/cache@v2
+      - run: julia --project=examples -e 'using Pkg; Pkg.develop(path="."); Pkg.instantiate()'
+      - run: julia --project=examples test/rendering.jl
+
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.13'
+      - uses: julia-actions/cache@v2
+      - run: julia --project=app -e 'using Pkg; Pkg.instantiate()'
+      - run: julia --project=build/compiler -e 'using Pkg; Pkg.add(PackageSpec(name="JuliaC", version="0.3.9"))'
+      - run: |
+          julia --project=build/compiler -e 'using JuliaC; JuliaC.main(ARGS)' -- \
+            --output-exe sky --bundle build/native --trim=safe --experimental app
+          build/native/bin/sky --check
+          build/native/bin/sky 20 100 > build/native.csv
+          julia --project=app -m SkyApp 20 100 > build/julia.csv
+          cmp build/native.csv build/julia.csv
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.13.2'
+      - uses: julia-actions/cache@v2
+      - run: julia --project=web -e 'using Pkg; Pkg.instantiate()'
+      - run: julia --project=web web/build.jl
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm install --prefix web --no-save playwright-core@1.64.1
+          web/node_modules/.bin/playwright-core install --with-deps chromium
+          node web/test.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sky-offline
+          path: build/web/index.html
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.13'
+      - uses: julia-actions/cache@v2
+      - run: julia --project=docs -e 'using Pkg; Pkg.instantiate()'
+      - run: julia --project=docs docs/make.jl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sky-manual
+          path: docs/build

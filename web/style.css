@@ -1,0 +1,102 @@
+:root {
+  --ink: #172f40;
+  --muted: #546b78;
+  --line: #d7e1e4;
+  --teal: #00796f;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --side: clamp(520px, calc(100dvh - 211px), 740px);
+  color: var(--ink);
+  background: #f3f6f7;
+  font: 15px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+* {box-sizing:border-box}
+body {margin: auto; width: min(94%, calc(var(--side) + 375px)); padding: 24px 0}
+header, .brand, .row, .transport, .speed, footer, button, .legend, #status {
+  display:flex; align-items:center;
+}
+header, .row, footer {justify-content:space-between}
+header {margin-bottom:22px}
+.brand {gap:11px}
+h1,h2 {margin:0; letter-spacing:-.04em}
+h1 {font-size:30px}
+h2 {font-size:20px; font-weight:650}
+.brand span {margin-left:7px; border-left:1px solid #c1cfd4; padding-left:18px; font-size:17px}
+#status {gap:8px; color:var(--muted); font: 13px var(--mono)}
+#status::before {content:""; width:8px; height:8px; border-radius:50%; background:#db9259}
+#status.ready::before {background:#0b9886; box-shadow:0 0 0 4px #dceeea}
+main {display:grid; grid-template-columns:minmax(0,1fr) 348px; gap:26px}
+.stage {align-self:center; min-width:0}
+.arena {position:relative; border:2px solid var(--ink); background:white; aspect-ratio:1; overflow:hidden}
+canvas {display:block; width:100%}
+#sky {position:absolute; inset:0; height:100%}
+#error {position:absolute; inset:12%; background:#fff; padding:24px; color:#983429}
+.transport {margin-top:16px; gap:9px}
+button,select {font:inherit; font-weight:550; color:inherit; cursor:pointer; border:1px solid #c8d6db; border-radius:9px; background:white}
+button {height:43px; min-width:43px; justify-content:center; gap:7px; padding:0 11px}
+button:hover,select:hover {background:#e8f0f3}
+button:active {transform:translateY(1px)}
+button:disabled {opacity:.55}
+:focus-visible {outline:3px solid #1485b6; outline-offset:3px}
+button svg {width:19px; height:19px; stroke:currentColor; stroke-width:1.75; stroke-linejoin:round; stroke-linecap:round; fill:none}
+.primary {background:var(--ink); color:white; width:108px; border-color:var(--ink)}
+.primary:hover {background:#28485a}
+.speed {margin-left:auto; background:#e4ebee; border-radius:10px; padding:4px; gap:2px}
+.speed button {min-width:42px; height:35px; padding:0 9px; border:none; background:none; color:var(--muted); font-size:14px}
+.speed button:hover {color:var(--ink)}
+.speed button[aria-pressed=true] {background:white; color:var(--ink); box-shadow:0 1px 3px #162c4022; border-radius:7px}
+aside {display:flex; flex-direction:column; gap:18px}
+.card {border:1px solid var(--line); background:white; border-radius:16px; padding:21px 23px}
+.controls {display:grid; align-items:center; gap:13px; flex:1}
+.heading {margin-bottom:3px}
+#shuffle {height:32px; border:none; background:#e5f4f1; font-size:14px; color:#00665d}
+#shuffle:hover {background:#d0ede7}
+#shuffle svg {width:16px}
+#countLabel {font:600 16px var(--mono)}
+#count {margin: -6px 0 2px; width:100%; cursor:pointer; accent-color:var(--teal)}
+.presets {display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin:-5px 0 0}
+.presets button {height:32px; min-width:0; font:600 13px var(--mono); padding:0 3px}
+.presets button[aria-pressed=true] {border-color:var(--teal); background:#e5f4f1; color:#00665d}
+select {font:14px var(--mono); padding:7px 8px; min-width:107px}
+hr {width:100%; border:0; border-top:1px solid var(--line); margin:4px 0}
+label.row {cursor:pointer}
+input[role=switch] {appearance:none; cursor:pointer; background:#c7d3d9; margin:0; padding:3px; width:40px; height:23px; border-radius:20px}
+input[role=switch]::before {content:""; display:block; width:17px; height:17px; border-radius:50%; background:white; box-shadow:0 1px 2px #172f4040}
+input[role=switch]:checked {background:var(--teal)}
+input[role=switch]:checked::before {transform:translateX(17px)}
+#energy {font:600 17px var(--mono)}
+.caption, .meters, footer {color:var(--muted); font-size:13px}
+#drift {font:13px var(--mono); color:var(--teal)}
+#plot {height:clamp(62px, calc(var(--side) - 452px), 135px); margin:12px 0 6px}
+.readouts hr {margin:16px 0}
+.meters {display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.meters div+div {border-left:1px solid var(--line); padding-left:15px}
+.meters output {display:block; color:var(--ink); font:600 17px var(--mono); margin-top:5px}
+footer {gap:10px; margin-top:22px}
+.legend {gap:9px}
+.legend i {width:64px; height:9px; border-radius:2px; background:linear-gradient(to right,#ffeede,#ff3c30)}
+@media(max-width:900px) {
+  body {width:min(92%,660px); padding:16px 0}
+  main {grid-template-columns:1fr; gap:20px}
+  aside {display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .card {padding:16px}
+  #plot {height:80px}
+  .meters div+div {padding-left:6px}
+}
+@media(max-width:680px) {
+  aside {grid-template-columns:1fr}
+  .brand span {display:none}
+  header {margin-bottom:14px}
+  #status {font-size:11px}
+  footer {align-items:start; flex-direction:column}
+  .transport {gap:6px; margin-top:12px}
+  button {min-width:36px; padding:0 7px; height:40px}
+  .primary {width:84px; font-size:14px; gap:3px}
+  .speed {gap:0; padding:3px}
+  .speed button {min-width:34px; padding:0 6px; height:34px}
+}
+@media(max-width:375px) {
+  .speed button {min-width:28px; padding:0 3px}
+  .primary svg {display:none}
+  .primary {width:60px}
+}

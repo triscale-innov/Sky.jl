@@ -1,0 +1,12 @@
+[deps]
+Base64 = "2a0f44e3-6c83-55bd-87e4-b1978d98bd5f"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Sky = "558c04bd-43a8-4005-b59b-053c201e54c8"
+WasmCodegen = "5b0f1d7e-3c2a-4e8b-9a61-7d2f4c8e1a93"
+
+[sources]
+Sky = {path = ".."}
+WasmCodegen = {rev = "11757379da926406c22a9fe5c6b78c2e097b9190", url = "https://github.com/JuliaWASM/WasmCodegen.jl.git"}
+
+[compat]
+julia = "1.13"

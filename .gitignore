@@ -1,0 +1,12 @@
+Manifest*.toml
+/build/
+*.cov
+*.mem
+*.mp4
+/examples/*.png
+/sky
+/sky.exe
+
+!web/Manifest.toml
+/web/node_modules/
+/docs/build/

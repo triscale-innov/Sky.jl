@@ -1,0 +1,10 @@
+[deps]
+Cairo = "159f3aea-2a34-519c-b102-8c37f9878175"
+CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+Sky = "558c04bd-43a8-4005-b59b-053c201e54c8"
+
+[sources]
+Sky = {path = ".."}
+
+[compat]
+CairoMakie = "0.15"

@@ -1,0 +1,13 @@
+name = "SkyApp"
+uuid = "85011c5c-ccef-488b-9b54-f63dce6739a4"
+version = "0.1.0"
+
+[deps]
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Sky = "558c04bd-43a8-4005-b59b-053c201e54c8"
+
+[sources]
+Sky = {path = ".."}
+
+[compat]
+julia = "1.12"
