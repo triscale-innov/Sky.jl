@@ -5,7 +5,8 @@ const $ = id => document.getElementById(id)
 const dt = 1 / 60
 const engines = new Map()
 let engine, bodies, initial, samples, flashes, impacts, steps
-let seed = 42, speed = 1, running = !matchMedia('(prefers-reduced-motion: reduce)').matches
+let seed = 42, running = !matchMedia('(prefers-reduced-motion: reduce)').matches
+let speed = Number(document.querySelector('[data-speed][aria-pressed="true"]').dataset.speed)
 let previous = 0, pending = 0, lastMeter = 0, frames = 0, calls = 0, cpu = 0
 
 /** Decode the embedded binary and return its Julia exports. */
